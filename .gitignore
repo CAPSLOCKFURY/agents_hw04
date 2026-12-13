@@ -1,0 +1,30 @@
+# Секрети та змінні середовища
+.env
+.env.*
+!.env.example
+
+# Папка із завданням (прихована згідно з вимогою)
+task/
+
+# Python артефакти
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE та ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.sqlite
+*.db

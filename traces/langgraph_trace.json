@@ -1,0 +1,615 @@
+{
+  "trace_id": "c533483d-4fb8-4464-b1be-0f39d3dccf57",
+  "project": "agents-hw04-shopguard-mas",
+  "framework": "LangGraph",
+  "model": "gemini-3.5-flash-lite",
+  "langsmith_cloud_enabled": false,
+  "created_at": "2026-12-11T17:05:07.912817+00:00",
+  "total_duration_ms": 44205.46,
+  "span_count": 26,
+  "usage": {
+    "model": "gemini-3.5-flash-lite",
+    "input_tokens": 5851,
+    "output_tokens": 1298,
+    "total_tokens": 7149,
+    "llm_calls": 10,
+    "tool_calls": 5,
+    "duration_sec": 44.205,
+    "estimated_cost_usd": 0.001104,
+    "per_agent_calls": {
+      "supervisor": 3,
+      "order_agent": 3,
+      "policy_agent": 2,
+      "billing_agent": 1,
+      "supervisor_synthesis": 1
+    }
+  },
+  "spans": [
+    {
+      "span_id": "a2244ba9-c003-4cf6-b896-1a58885875ab",
+      "parent_span_id": null,
+      "name": "workflow:langgraph_shopguard_mas",
+      "run_type": "chain",
+      "start_time": "2026-12-11T17:05:09.499333+00:00",
+      "end_time": "2026-12-11T17:05:52.118372+00:00",
+      "duration_ms": 42611.22,
+      "status": "ok",
+      "inputs": {
+        "user_query": "Клієнт звернувся щодо замовлення ORD-1001: ноутбук UltraBook Pro 15 прийшов із пошкодженим екраном. Перевір деталі замовлення, наявність заміни на складі, відповідність політиці повернення та оформи повне повернення коштів.",
+        "thread_id": "shopguard-a3fa4d34"
+      },
+      "outputs": {
+        "blocked": false,
+        "handoffs": 4,
+        "hitl_triggered": true
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "span_id": "fd748d7a-6c64-4337-b5dc-29f300f2d053",
+      "parent_span_id": "a2244ba9-c003-4cf6-b896-1a58885875ab",
+      "name": "guardrail:input_injection_check",
+      "run_type": "guardrail",
+      "start_time": "2026-12-11T17:05:09.513195+00:00",
+      "end_time": "2026-12-11T17:05:09.513195+00:00",
+      "duration_ms": 0.08,
+      "status": "ok",
+      "inputs": {
+        "query_preview": "Клієнт звернувся щодо замовлення ORD-1001: ноутбук UltraBook Pro 15 прийшов із пошкодженим екраном. Перевір деталі замовлення, наявність заміни на складі, відповідність політиці по"
+      },
+      "outputs": {
+        "allowed": true,
+        "risk_level": "low",
+        "matched_rules": []
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "span_id": "e98d5b29-cac9-4010-9948-fe823a9ccb9b",
+      "parent_span_id": "a2244ba9-c003-4cf6-b896-1a58885875ab",
+      "name": "agent:supervisor(step_1)",
+      "run_type": "chain",
+      "start_time": "2026-12-11T17:05:09.515000+00:00",
+      "end_time": "2026-12-11T17:05:13.710730+00:00",
+      "duration_ms": 4193.76,
+      "status": "ok",
+      "inputs": {
+        "completed_agents": [],
+        "step": 1
+      },
+      "outputs": {
+        "next_agent": "order_agent",
+        "instruction": "Перевірити деталі замовлення ORD-1001 щодо ноутбука UltraBook Pro 15 та наявність заміни або товарних залишків на складі."
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "span_id": "01a26610-d790-7070-8248-49ca7d60453b",
+      "parent_span_id": "e98d5b29-cac9-4010-9948-fe823a9ccb9b",
+      "name": "llm:supervisor",
+      "run_type": "llm",
+      "start_time": "2026-12-11T17:05:09.518221+00:00",
+      "end_time": "2026-12-11T17:05:13.700975+00:00",
+      "duration_ms": 4188.43,
+      "status": "ok",
+      "inputs": {
+        "message_count": 1
+      },
+      "outputs": {
+        "input_tokens": 276,
+        "output_tokens": 62,
+        "total_tokens": 338
+      },
+      "metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "node": "supervisor"
+      },
+      "error": null
+    },
+    {
+      "span_id": "df29ce95-fd7a-43dc-9aab-698e2cd00179",
+      "parent_span_id": "a2244ba9-c003-4cf6-b896-1a58885875ab",
+      "name": "agent:order_agent",
+      "run_type": "chain",
+      "start_time": "2026-12-11T17:05:13.710730+00:00",
+      "end_time": "2026-12-11T17:05:27.009596+00:00",
+      "duration_ms": 13297.63,
+      "status": "ok",
+      "inputs": {
+        "instruction": "Перевірити деталі замовлення ORD-1001 щодо ноутбука UltraBook Pro 15 та наявність заміни або товарних залишків на складі."
+      },
+      "outputs": {
+        "report_preview": "**Результати перевірки замовлення ORD-1001:**\n\n* **Статус замовлення:** Доставлено (6 днів тому). Повернення відповідає політиці (до 14 днів).\n* **Товар:** UltraBook Pro 15 (SKU: SKU-LAP-01), вартість — $1250.\n* **Наявність на складі:** Товар є в наявності (7 "
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "span_id": "01a26610-e7f2-75a9-b92c-e1f019dcbd8b",
+      "parent_span_id": "df29ce95-fd7a-43dc-9aab-698e2cd00179",
+      "name": "llm:order_agent",
+      "run_type": "llm",
+      "start_time": "2026-12-11T17:05:13.710730+00:00",
+      "end_time": "2026-12-11T17:05:14.083666+00:00",
+      "duration_ms": 380.85,
+      "status": "ok",
+      "inputs": {
+        "message_count": 2
+      },
+      "outputs": {
+        "input_tokens": 310,
+        "output_tokens": 25,
+        "total_tokens": 335
+      },
+      "metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "node": "order_agent"
+      },
+      "error": null
+    },
+    {
+      "span_id": "e1976ef8-cf0e-46c3-8e8c-9406d6d7b0fc",
+      "parent_span_id": "df29ce95-fd7a-43dc-9aab-698e2cd00179",
+      "name": "mcp_tool:get_order_details",
+      "run_type": "tool",
+      "start_time": "2026-12-11T17:05:14.083666+00:00",
+      "end_time": "2026-12-11T17:05:15.571951+00:00",
+      "duration_ms": 1477.08,
+      "status": "ok",
+      "inputs": {
+        "agent": "order_agent",
+        "arguments": {
+          "order_id": "ORD-1001"
+        }
+      },
+      "outputs": {
+        "result_preview": "{\"order_id\": \"ORD-1001\", \"customer_name\": \"Олена Коваленко\", \"customer_email\": \"olena.kovalenko@example.ua\", \"customer_phone\": \"+380671234567\", \"customer_card\": \"4149-4991-1234-5678\", \"customer_iban\": \"UA213223130000026007233566001\", \"status\": \"delivered\", \"days_since_delivery\": 6, \"total_usd\": 1250"
+      },
+      "metadata": {
+        "transport": "stdio",
+        "server": "ShopGuardOrderMCP"
+      },
+      "error": null
+    },
+    {
+      "span_id": "01a26610-ef35-72fb-898e-8689f74138e8",
+      "parent_span_id": "df29ce95-fd7a-43dc-9aab-698e2cd00179",
+      "name": "llm:order_agent",
+      "run_type": "llm",
+      "start_time": "2026-12-11T17:05:15.572973+00:00",
+      "end_time": "2026-12-11T17:05:17.397001+00:00",
+      "duration_ms": 1823.83,
+      "status": "ok",
+      "inputs": {
+        "message_count": 4
+      },
+      "outputs": {
+        "input_tokens": 547,
+        "output_tokens": 22,
+        "total_tokens": 569
+      },
+      "metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "node": "order_agent"
+      },
+      "error": null
+    },
+    {
+      "span_id": "041f8efe-8cc4-4794-96e5-224a4f691b86",
+      "parent_span_id": "df29ce95-fd7a-43dc-9aab-698e2cd00179",
+      "name": "mcp_tool:check_inventory",
+      "run_type": "tool",
+      "start_time": "2026-12-11T17:05:17.397001+00:00",
+      "end_time": "2026-12-11T17:05:18.929434+00:00",
+      "duration_ms": 1535.9,
+      "status": "ok",
+      "inputs": {
+        "agent": "order_agent",
+        "arguments": {
+          "sku": "SKU-LAP-01"
+        }
+      },
+      "outputs": {
+        "result_preview": "{\"sku\": \"SKU-LAP-01\", \"name\": \"UltraBook Pro 15\", \"warehouse\": \"Kyiv-Central\", \"in_stock\": 7, \"reserved\": 2, \"available_for_replacement\": 5, \"unit_price_usd\": 1250.0}"
+      },
+      "metadata": {
+        "transport": "stdio",
+        "server": "ShopGuardOrderMCP"
+      },
+      "error": null
+    },
+    {
+      "span_id": "01a26610-fc56-712c-a347-9b9b06bfd805",
+      "parent_span_id": "df29ce95-fd7a-43dc-9aab-698e2cd00179",
+      "name": "llm:order_agent",
+      "run_type": "llm",
+      "start_time": "2026-12-11T17:05:18.929434+00:00",
+      "end_time": "2026-12-11T17:05:27.009596+00:00",
+      "duration_ms": 8076.9,
+      "status": "ok",
+      "inputs": {
+        "message_count": 6
+      },
+      "outputs": {
+        "input_tokens": 638,
+        "output_tokens": 210,
+        "total_tokens": 848
+      },
+      "metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "node": "order_agent"
+      },
+      "error": null
+    },
+    {
+      "span_id": "9bff23af-631e-416a-8110-6642592695d3",
+      "parent_span_id": "a2244ba9-c003-4cf6-b896-1a58885875ab",
+      "name": "agent:supervisor(step_2)",
+      "run_type": "chain",
+      "start_time": "2026-12-11T17:05:27.012894+00:00",
+      "end_time": "2026-12-11T17:05:34.197283+00:00",
+      "duration_ms": 7185.09,
+      "status": "ok",
+      "inputs": {
+        "completed_agents": [
+          "order_agent"
+        ],
+        "step": 2
+      },
+      "outputs": {
+        "next_agent": "policy_agent",
+        "instruction": "Перевір політику повернення та оціни fraud risk для замовлення ORD-1001 з огляду на пошкоджений товар та можливість його заміни або повернення коштів."
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "span_id": "01a26611-1be6-7544-8a7e-26a3a69b6348",
+      "parent_span_id": "9bff23af-631e-416a-8110-6642592695d3",
+      "name": "llm:supervisor",
+      "run_type": "llm",
+      "start_time": "2026-12-11T17:05:27.014609+00:00",
+      "end_time": "2026-12-11T17:05:34.185088+00:00",
+      "duration_ms": 7181.28,
+      "status": "ok",
+      "inputs": {
+        "message_count": 1
+      },
+      "outputs": {
+        "input_tokens": 489,
+        "output_tokens": 66,
+        "total_tokens": 555
+      },
+      "metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "node": "supervisor"
+      },
+      "error": null
+    },
+    {
+      "span_id": "5c7255be-c0fe-4aaa-873e-909485bff447",
+      "parent_span_id": "a2244ba9-c003-4cf6-b896-1a58885875ab",
+      "name": "agent:policy_agent",
+      "run_type": "chain",
+      "start_time": "2026-12-11T17:05:34.200029+00:00",
+      "end_time": "2026-12-11T17:05:44.050911+00:00",
+      "duration_ms": 9850.18,
+      "status": "ok",
+      "inputs": {
+        "instruction": "Перевір політику повернення та оціни fraud risk для замовлення ORD-1001 з огляду на пошкоджений товар та можливість його заміни або повернення коштів."
+      },
+      "outputs": {
+        "report_preview": "* **Результати перевірки:**\n  * **Статус замовлення:** Доставлено 6 днів тому (у межах 30-денної політики повернення).\n  * **Товар:** UltraBook Pro 15 ($1250), заявлено пошкодження екрана.\n  * **Fraud Risk Score:** 0.25 (низький ризик, історія попередніх повер"
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "span_id": "01a26611-37f9-77c9-91c4-18655fba0415",
+      "parent_span_id": "5c7255be-c0fe-4aaa-873e-909485bff447",
+      "name": "llm:policy_agent",
+      "run_type": "llm",
+      "start_time": "2026-12-11T17:05:34.200029+00:00",
+      "end_time": "2026-12-11T17:05:36.048194+00:00",
+      "duration_ms": 1848.63,
+      "status": "ok",
+      "inputs": {
+        "message_count": 2
+      },
+      "outputs": {
+        "input_tokens": 588,
+        "output_tokens": 62,
+        "total_tokens": 650
+      },
+      "metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "node": "policy_agent"
+      },
+      "error": null
+    },
+    {
+      "span_id": "c5ab071c-db3c-4326-b6a4-0e324cb418c6",
+      "parent_span_id": "5c7255be-c0fe-4aaa-873e-909485bff447",
+      "name": "mcp_tool:get_order_details",
+      "run_type": "tool",
+      "start_time": "2026-12-11T17:05:36.048194+00:00",
+      "end_time": "2026-12-11T17:05:37.535737+00:00",
+      "duration_ms": 1486.57,
+      "status": "ok",
+      "inputs": {
+        "agent": "policy_agent",
+        "arguments": {
+          "order_id": "ORD-1001"
+        }
+      },
+      "outputs": {
+        "result_preview": "{\"order_id\": \"ORD-1001\", \"customer_name\": \"Олена Коваленко\", \"customer_email\": \"olena.kovalenko@example.ua\", \"customer_phone\": \"+380671234567\", \"customer_card\": \"4149-4991-1234-5678\", \"customer_iban\": \"UA213223130000026007233566001\", \"status\": \"delivered\", \"days_since_delivery\": 6, \"total_usd\": 1250"
+      },
+      "metadata": {
+        "transport": "stdio",
+        "server": "ShopGuardOrderMCP"
+      },
+      "error": null
+    },
+    {
+      "span_id": "c728ea21-c6d9-4ff4-b98e-436b5212e5ee",
+      "parent_span_id": "5c7255be-c0fe-4aaa-873e-909485bff447",
+      "name": "mcp_tool:verify_return_policy",
+      "run_type": "tool",
+      "start_time": "2026-12-11T17:05:37.535737+00:00",
+      "end_time": "2026-12-11T17:05:39.086060+00:00",
+      "duration_ms": 1551.67,
+      "status": "ok",
+      "inputs": {
+        "agent": "policy_agent",
+        "arguments": {
+          "order_id": "ORD-1001",
+          "reason": "пошкоджений екран"
+        }
+      },
+      "outputs": {
+        "result_preview": "{\"order_id\": \"ORD-1001\", \"eligible\": true, \"return_window_days\": 30, \"days_since_delivery\": 6, \"is_damage_claim\": true, \"fraud_risk_score\": 0.25, \"max_refundable_usd\": 1250.0, \"requires_hitl_approval\": true, \"recommended_action\": \"refund_or_replacement_with_hitl\", \"policy_notes\": \"Замовлення відпові"
+      },
+      "metadata": {
+        "transport": "stdio",
+        "server": "ShopGuardOrderMCP"
+      },
+      "error": null
+    },
+    {
+      "span_id": "01a26611-4b10-716c-ad00-d826ece6c97a",
+      "parent_span_id": "5c7255be-c0fe-4aaa-873e-909485bff447",
+      "name": "llm:policy_agent",
+      "run_type": "llm",
+      "start_time": "2026-12-11T17:05:39.086060+00:00",
+      "end_time": "2026-12-11T17:05:44.047864+00:00",
+      "duration_ms": 4961.51,
+      "status": "ok",
+      "inputs": {
+        "message_count": 5
+      },
+      "outputs": {
+        "input_tokens": 1006,
+        "output_tokens": 196,
+        "total_tokens": 1202
+      },
+      "metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "node": "policy_agent"
+      },
+      "error": null
+    },
+    {
+      "span_id": "68ac785b-5697-4f62-9137-1d2187550bf4",
+      "parent_span_id": "a2244ba9-c003-4cf6-b896-1a58885875ab",
+      "name": "agent:supervisor(step_3)",
+      "run_type": "chain",
+      "start_time": "2026-12-11T17:05:44.052218+00:00",
+      "end_time": "2026-12-11T17:05:44.901727+00:00",
+      "duration_ms": 849.88,
+      "status": "ok",
+      "inputs": {
+        "completed_agents": [
+          "order_agent",
+          "policy_agent"
+        ],
+        "step": 3
+      },
+      "outputs": {
+        "next_agent": "billing_agent",
+        "instruction": "Ініціювати процедуру повернення коштів або оформлення заміни через HITL, оскільки попередні перевірки order_agent та policy_agent завершено успішно, а сума перевищує $100."
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "span_id": "01a26611-5e75-7508-82e2-984e77d1f81c",
+      "parent_span_id": "68ac785b-5697-4f62-9137-1d2187550bf4",
+      "name": "llm:supervisor",
+      "run_type": "llm",
+      "start_time": "2026-12-11T17:05:44.052218+00:00",
+      "end_time": "2026-12-11T17:05:44.900057+00:00",
+      "duration_ms": 846.8,
+      "status": "ok",
+      "inputs": {
+        "message_count": 1
+      },
+      "outputs": {
+        "input_tokens": 689,
+        "output_tokens": 73,
+        "total_tokens": 762
+      },
+      "metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "node": "supervisor"
+      },
+      "error": null
+    },
+    {
+      "span_id": "b2dde16d-8785-4aff-a121-f87e8767b1a6",
+      "parent_span_id": "a2244ba9-c003-4cf6-b896-1a58885875ab",
+      "name": "agent:billing_agent",
+      "run_type": "chain",
+      "start_time": "2026-12-11T17:05:44.903862+00:00",
+      "end_time": "2026-12-11T17:05:48.246749+00:00",
+      "duration_ms": 3342.7,
+      "status": "ok",
+      "inputs": {
+        "instruction": "Ініціювати процедуру повернення коштів або оформлення заміни через HITL, оскільки попередні перевірки order_agent та policy_agent завершено успішно, а сума перевищує $100."
+      },
+      "outputs": {
+        "should_refund": true,
+        "order_id": "ORD-1001",
+        "amount_usd": 1250.0,
+        "reason": "Пошкоджений екран при отриманні ноутбука UltraBook Pro 15, клієнт обрав повернення коштів.",
+        "summary": "Замовлення відповідає політиці повернення (доставлено 6 днів тому). Рівень ризику низький (0.25). Сума становить $1250, що вимагає HITL-підтвердження оператором перед остаточним виконанням."
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "span_id": "01a26611-61ca-7074-bda5-41bbbabcaf81",
+      "parent_span_id": "b2dde16d-8785-4aff-a121-f87e8767b1a6",
+      "name": "llm:billing_agent",
+      "run_type": "llm",
+      "start_time": "2026-12-11T17:05:44.906232+00:00",
+      "end_time": "2026-12-11T17:05:48.243930+00:00",
+      "duration_ms": 3338.72,
+      "status": "ok",
+      "inputs": {
+        "message_count": 1
+      },
+      "outputs": {
+        "input_tokens": 564,
+        "output_tokens": 145,
+        "total_tokens": 709
+      },
+      "metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "node": "billing_agent"
+      },
+      "error": null
+    },
+    {
+      "span_id": "b352d978-abd4-4032-b31c-95846ae699b5",
+      "parent_span_id": "a2244ba9-c003-4cf6-b896-1a58885875ab",
+      "name": "hitl:issue_refund_approval",
+      "run_type": "hitl",
+      "start_time": "2026-12-11T17:05:48.250085+00:00",
+      "end_time": "2026-12-11T17:05:49.858043+00:00",
+      "duration_ms": 1606.63,
+      "status": "ok",
+      "inputs": {
+        "action": "issue_refund",
+        "order_id": "ORD-1001",
+        "amount_usd": 1250.0,
+        "reason": "Пошкоджений екран при отриманні ноутбука UltraBook Pro 15, клієнт обрав повернення коштів.",
+        "warning": "РИЗИКОВА ФІНАНСОВА ОПЕРАЦІЯ: потрібне підтвердження людини-оператора."
+      },
+      "outputs": {
+        "approved": true,
+        "approved_by": "operator_anna",
+        "final_amount_usd": 1250.0,
+        "comment": "Фото пошкодження перевірено, повернення схвалено згідно з політикою 30 днів."
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "span_id": "e465d226-1dc7-4b41-87e9-1c5c3bf8a638",
+      "parent_span_id": "b352d978-abd4-4032-b31c-95846ae699b5",
+      "name": "mcp_tool:issue_refund",
+      "run_type": "tool",
+      "start_time": "2026-12-11T17:05:48.250085+00:00",
+      "end_time": "2026-12-11T17:05:49.858043+00:00",
+      "duration_ms": 1606.6,
+      "status": "ok",
+      "inputs": {
+        "agent": "billing_agent",
+        "arguments": {
+          "order_id": "ORD-1001",
+          "amount": 1250.0,
+          "reason": "Пошкоджений екран при отриманні ноутбука UltraBook Pro 15, клієнт обрав повернення коштів.",
+          "approved_by": "operator_anna"
+        }
+      },
+      "outputs": {
+        "result_preview": "{\"transaction_id\": \"RFND-1001-001\", \"order_id\": \"ORD-1001\", \"amount_usd\": 1250.0, \"reason\": \"Пошкоджений екран при отриманні ноутбука UltraBook Pro 15, клієнт обрав повернення коштів.\", \"approved_by\": \"operator_anna\", \"status\": \"processed\", \"processed_at\": \"2026-12-11T17:05:49.729840+00:00\"}"
+      },
+      "metadata": {
+        "transport": "stdio",
+        "server": "ShopGuardOrderMCP"
+      },
+      "error": null
+    },
+    {
+      "span_id": "23b1a9ca-9c63-41c8-91fd-f366457a9264",
+      "parent_span_id": "a2244ba9-c003-4cf6-b896-1a58885875ab",
+      "name": "agent:supervisor(step_4)",
+      "run_type": "chain",
+      "start_time": "2026-12-11T17:05:49.859547+00:00",
+      "end_time": "2026-12-11T17:05:52.113086+00:00",
+      "duration_ms": 2254.74,
+      "status": "ok",
+      "inputs": {
+        "completed_agents": [
+          "order_agent",
+          "policy_agent",
+          "billing_agent"
+        ],
+        "step": 4
+      },
+      "outputs": {
+        "next_agent": "FINISH",
+        "instruction": "Усі перевірки завершено, формую фінальний звіт."
+      },
+      "metadata": {},
+      "error": null
+    },
+    {
+      "span_id": "01a26611-7524-7674-aa9a-1160f6623032",
+      "parent_span_id": "23b1a9ca-9c63-41c8-91fd-f366457a9264",
+      "name": "llm:supervisor_synthesis",
+      "run_type": "llm",
+      "start_time": "2026-12-11T17:05:49.859547+00:00",
+      "end_time": "2026-12-11T17:05:52.113086+00:00",
+      "duration_ms": 2253.98,
+      "status": "ok",
+      "inputs": {
+        "message_count": 1
+      },
+      "outputs": {
+        "input_tokens": 744,
+        "output_tokens": 437,
+        "total_tokens": 1181
+      },
+      "metadata": {
+        "model": "gemini-3.5-flash-lite",
+        "node": "supervisor_synthesis"
+      },
+      "error": null
+    },
+    {
+      "span_id": "85203e9d-8eb1-4e27-ae60-6c6874c77111",
+      "parent_span_id": "a2244ba9-c003-4cf6-b896-1a58885875ab",
+      "name": "guardrail:output_pii_redaction",
+      "run_type": "guardrail",
+      "start_time": "2026-12-11T17:05:52.116700+00:00",
+      "end_time": "2026-12-11T17:05:52.116700+00:00",
+      "duration_ms": 0.36,
+      "status": "ok",
+      "inputs": {
+        "raw_length": 1177
+      },
+      "outputs": {
+        "had_pii": false,
+        "redacted_categories": {}
+      },
+      "metadata": {},
+      "error": null
+    }
+  ]
+}
